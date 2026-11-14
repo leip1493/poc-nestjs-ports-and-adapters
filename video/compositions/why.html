@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 108px 192px;
+      gap: 40px;
+      font-family: "Inter", sans-serif;
+    }
+    .why-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #be123c;
+      letter-spacing: 0.05em;
+    }
+    .why-headline {
+      font-family: "Outfit", sans-serif;
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #111827;
+      max-width: 1450px;
+    }
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 32px;
+      color: #374151;
+    }
+    .why-item strong {
+      color: #111827;
+    }
+    .why-endcard {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: #111827;
+      color: #ffffff;
+      padding: 22px 34px;
+      border-radius: 12px;
+      border-left: 8px solid #be123c;
+      box-shadow: 0 16px 34px rgba(17, 24, 39, 0.14);
+    }
+    .why-repo {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+    }
+  </style>
+  <div id="root" data-composition-id="why" data-width="1920" data-height="1080">
+    <div id="why-kicker" class="why-kicker clip" data-start="0" data-duration="9.5">
+      POR QUÉ IMPORTA
+    </div>
+    <h2 id="why-headline" class="why-headline clip" data-start="0" data-duration="9.5">
+      Dominio protegido. Tests instantáneos. Código listo para humanos y agentes.
+    </h2>
+    <div id="why-list" class="why-list clip" data-start="0" data-duration="9.5">
+      <div id="why-item-1" class="why-item">
+        <strong>• Mantenibilidad real:</strong> cambia la infraestructura sin tocar el negocio.
+      </div>
+      <div id="why-item-2" class="why-item">
+        <strong>• Velocidad con confianza:</strong> TDD + Object Mother validan cada regla en milisegundos.
+      </div>
+    </div>
+    <div id="why-endcard" class="why-endcard clip" data-start="0" data-duration="9.5">
+      <span class="why-repo" data-var-text="projectName">poc-nestjs-ports-and-adapters</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#why-kicker",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#why-headline",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        0.15
+      )
+      .fromTo(
+        "#why-item-1",
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        0.8
+      )
+      .fromTo(
+        "#why-item-2",
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        1.25
+      )
+      .fromTo(
+        "#why-endcard",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        1.85
+      );
+    window.__timelines["why"] = tl;
+  </script>
+</template>

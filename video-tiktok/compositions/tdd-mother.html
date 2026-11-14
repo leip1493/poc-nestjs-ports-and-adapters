@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 200px 135px 600px 80px;
+      gap: 30px;
+      font-family: "Inter", sans-serif;
+    }
+    .tk-tdd-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .tk-tdd-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tk-tdd-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .tk-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      min-width: 215px;
+      white-space: nowrap;
+      text-align: center;
+      color: #ffffff;
+    }
+    .tk-step-txt {
+      font-size: 32px;
+      color: #1f2937;
+    }
+    .tk-mother-box {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 28px 32px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.5;
+      border-left: 8px solid #047857;
+    }
+  </style>
+  <div id="root" data-composition-id="tdd-mother" data-width="1080" data-height="1920">
+    <h2 id="tk-tdd-title" class="tk-tdd-title clip" data-start="0" data-duration="9">
+      TDD + Object Mother
+    </h2>
+    <div id="tk-tdd-steps" class="tk-tdd-steps clip" data-start="0" data-duration="9">
+      <div id="tk-tdd-1" class="tk-tdd-row">
+        <span class="tk-badge" style="background:#374151;">1. it.todo()</span>
+        <span class="tk-step-txt">Define el comportamiento primero</span>
+      </div>
+      <div id="tk-tdd-2" class="tk-tdd-row">
+        <span class="tk-badge" style="background:#be123c;">2. RED</span>
+        <span class="tk-step-txt">Falla con puertos mockeados</span>
+      </div>
+      <div id="tk-tdd-3" class="tk-tdd-row">
+        <span class="tk-badge" style="background:#047857;">3. GREEN</span>
+        <span class="tk-step-txt">Código mínimo en ms, sin SQLite</span>
+      </div>
+    </div>
+    <div id="tk-mother-box" class="tk-mother-box clip" data-start="0" data-duration="9">
+      const user = UserMother.create();<br />
+      // Datos limpios sin ruido
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tk-tdd-title", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0)
+      .fromTo("#tk-tdd-1", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.2)
+      .fromTo("#tk-tdd-2", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 3.0)
+      .fromTo("#tk-tdd-3", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 4.8)
+      .fromTo("#tk-mother-box", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.0);
+    window.__timelines["tdd-mother"] = tl;
+  </script>
+</template>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"projectName","type":"string","label":"Nombre del proyecto","default":"poc-nestjs-ports-and-adapters"},
+    {"id":"accentColor","type":"color","label":"Color de acento","default":"#E0234E"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #f4f5f7;
+        --grid-line: #e2e5eb;
+        --ink: #111827;
+        --accentColor: #e0234e;
+        --font-display: "Outfit", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background-color: var(--ground);
+        background-image:
+          linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        background-size: 64px 64px;
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="10.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="hexagon"
+        data-composition-id="hexagon"
+        data-composition-src="compositions/hexagon.html"
+        data-start="10.2"
+        data-duration="10.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="tdd-mother"
+        data-composition-id="tdd-mother"
+        data-composition-src="compositions/tdd-mother.html"
+        data-start="21"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="agents"
+        data-composition-id="agents"
+        data-composition-src="compositions/agents.html"
+        data-start="30"
+        data-duration="8.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="why"
+        data-composition-id="why"
+        data-composition-src="compositions/why.html"
+        data-start="38.5"
+        data-duration="6.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="45"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 10;"
+      ></div>
+
+      <audio id="voice-1" class="clip" src="assets/audio/voice-1.mp3" data-start="0.2" data-duration="9.65" data-track-index="1" preload="auto"></audio>
+      <audio id="voice-2" class="clip" src="assets/audio/voice-2.mp3" data-start="10.4" data-duration="10.35" data-track-index="1" preload="auto"></audio>
+      <audio id="voice-3" class="clip" src="assets/audio/voice-3.mp3" data-start="21.2" data-duration="8.45" data-track-index="1" preload="auto"></audio>
+      <audio id="voice-4" class="clip" src="assets/audio/voice-4.mp3" data-start="30.2" data-duration="8.00" data-track-index="1" preload="auto"></audio>
+      <audio id="voice-5" class="clip" src="assets/audio/voice-5.mp3" data-start="38.7" data-duration="5.21" data-track-index="1" preload="auto"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

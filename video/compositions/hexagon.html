@@ -1,0 +1,213 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 108px 192px;
+      gap: 64px;
+      font-family: "Inter", sans-serif;
+    }
+    .hex-stage {
+      width: 660px;
+      height: 660px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hex-ring {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border-radius: 28px;
+      padding-top: 26px;
+    }
+    .hex-infra {
+      width: 640px;
+      height: 640px;
+      background: #ffffff;
+      border: 3px solid #9ca3af;
+      box-shadow: 0 16px 38px rgba(17, 24, 39, 0.08);
+    }
+    .hex-app {
+      width: 450px;
+      height: 450px;
+      top: 120px;
+      background: #eef2ff;
+      border: 3px solid #4f46e5;
+    }
+    .hex-domain {
+      width: 260px;
+      height: 260px;
+      top: 245px;
+      background: #fff1f2;
+      border: 4px solid #be123c;
+      justify-content: center;
+      padding-top: 0;
+      text-align: center;
+    }
+    .ring-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .ring-infra-label { color: #374151; }
+    .ring-app-label { color: #3730a3; }
+    .ring-domain-label { color: #9f1239; font-size: 30px; }
+    .ring-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      color: #4b5563;
+      margin-top: 8px;
+    }
+    .hex-port-badge {
+      position: absolute;
+      bottom: 34px;
+      background: #be123c;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.25);
+    }
+    .hex-copy {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .hex-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .hex-rule-box {
+      background: #111827;
+      color: #ffffff;
+      padding: 26px 32px;
+      border-radius: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      border-left: 8px solid #be123c;
+    }
+    .hex-points {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 29px;
+      line-height: 1.4;
+      color: #374151;
+    }
+    .hex-point strong {
+      color: #111827;
+    }
+  </style>
+  <div id="root" data-composition-id="hexagon" data-width="1920" data-height="1080">
+    <div id="hex-stage" class="hex-stage clip" data-start="0" data-duration="17.5">
+      <div id="hex-ring-infra" class="hex-ring hex-infra">
+        <span class="ring-label ring-infra-label">INFRASTRUCTURE</span>
+        <span class="ring-sub" data-layout-ignore>UserController · TypeOrmUserRepository</span>
+      </div>
+      <div id="hex-ring-app" class="hex-ring hex-app">
+        <span class="ring-label ring-app-label">APPLICATION</span>
+        <span class="ring-sub" data-layout-ignore>UserCreator · GetAllUsers</span>
+      </div>
+      <div id="hex-ring-domain" class="hex-ring hex-domain">
+        <span class="ring-label ring-domain-label">DOMAIN</span>
+        <span class="ring-sub" data-layout-ignore>User · Value Objects</span>
+      </div>
+      <div id="hex-port-badge" class="hex-port-badge">
+        Puerto: abstract UserRepository
+      </div>
+    </div>
+
+    <div id="hex-copy" class="hex-copy clip" data-start="0" data-duration="17.5">
+      <h2 id="hex-title" class="hex-title">Arquitectura Hexagonal en capas estrictas</h2>
+      <div id="hex-rule-box" class="hex-rule-box">
+        infrastructure → application → domain
+      </div>
+      <div class="hex-points">
+        <div id="hex-pt-1" class="hex-point">
+          <strong>1. Domain puro:</strong> cero imports de NestJS o TypeORM.
+        </div>
+        <div id="hex-pt-2" class="hex-point">
+          <strong>2. Puertos e inversión:</strong> la aplicación define contratos abstractos.
+        </div>
+        <div id="hex-pt-3" class="hex-point">
+          <strong>3. Adaptadores intercambiables:</strong> SQLite hoy, otro motor mañana.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#hex-title",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#hex-ring-domain",
+        { opacity: 0, scale: 0.86 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" },
+        2.5
+      )
+      .fromTo(
+        "#hex-pt-1",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        3.0
+      )
+      .fromTo(
+        "#hex-ring-app",
+        { opacity: 0, scale: 0.9 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" },
+        4.8
+      )
+      .fromTo(
+        "#hex-pt-2",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        5.3
+      )
+      .fromTo(
+        "#hex-ring-infra",
+        { opacity: 0, scale: 0.92 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" },
+        7.0
+      )
+      .fromTo(
+        "#hex-pt-3",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        7.5
+      )
+      .fromTo(
+        "#hex-rule-box",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        9.2
+      )
+      .fromTo(
+        "#hex-port-badge",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        11.8
+      );
+    window.__timelines["hexagon"] = tl;
+  </script>
+</template>

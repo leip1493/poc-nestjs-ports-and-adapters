@@ -1,0 +1,181 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 180px;
+      gap: 48px;
+      font-family: "Inter", sans-serif;
+    }
+    .ag-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 70px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #111827;
+      line-height: 1.08;
+    }
+    .ag-subtitle {
+      font-size: 32px;
+      color: #374151;
+      max-width: 1200px;
+      line-height: 1.4;
+    }
+    .ag-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+    }
+    .ag-doc-box {
+      flex: 1.1;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 34px;
+      font-family: "JetBrains Mono", monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 16px 36px rgba(17, 24, 39, 0.14);
+    }
+    .ag-doc-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fda4af;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #374151;
+    }
+    .ag-doc-item {
+      font-size: 28px;
+      color: #e5e7eb;
+      line-height: 1.45;
+    }
+    .ag-gates {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 14px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.06);
+    }
+    .ag-gates-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+    .ag-gate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #111827;
+    }
+    .ag-pass {
+      background: #047857;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 6px;
+    }
+  </style>
+  <div id="root" data-composition-id="agents" data-width="1920" data-height="1080">
+    <div id="ag-head" class="clip" data-start="0" data-duration="15">
+      <h2 id="ag-title" class="ag-title">Impulsado con Agentes de IA</h2>
+      <p id="ag-subtitle" class="ag-subtitle">
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">AGENTS.md</span> y
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">docs/agents/</span>
+        convierten la arquitectura en reglas verificables.
+      </p>
+    </div>
+
+    <div id="ag-flow" class="ag-flow clip" data-start="0" data-duration="15">
+      <div id="ag-doc-box" class="ag-doc-box">
+        <div class="ag-doc-title">AGENTS.md → Guardrails</div>
+        <div id="ag-rule-1" class="ag-doc-item">• docs/agents/tdd.md → it.todo primero</div>
+        <div id="ag-rule-2" class="ag-doc-item">• docs/agents/architecture.md → capas puras</div>
+        <div id="ag-rule-3" class="ag-doc-item">• docs/agents/testing.md → Object Mothers</div>
+        <div id="ag-rule-4" class="ag-doc-item">• docs/agents/conventions.md → @/* aliases</div>
+      </div>
+
+      <div id="ag-gates" class="ag-gates">
+        <div class="ag-gates-title">Verificación obligatoria antes de terminar</div>
+        <div id="ag-gate-1" class="ag-gate-row">
+          <span>npm run build</span>
+          <span class="ag-pass">PASS</span>
+        </div>
+        <div id="ag-gate-2" class="ag-gate-row">
+          <span>npm test</span>
+          <span class="ag-pass">PASS</span>
+        </div>
+        <div id="ag-gate-3" class="ag-gate-row">
+          <span>npm run test:e2e</span>
+          <span class="ag-pass">PASS</span>
+        </div>
+        <div id="ag-gate-4" class="ag-gate-row">
+          <span>npm run lint</span>
+          <span class="ag-pass">PASS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#ag-head",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#ag-doc-box",
+        { opacity: 0, x: -30 },
+        { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" },
+        0.35
+      )
+      .fromTo(
+        "#ag-gates",
+        { opacity: 0, x: 30 },
+        { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" },
+        0.55
+      )
+      .fromTo(
+        "#ag-gate-1",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+        7.5
+      )
+      .fromTo(
+        "#ag-gate-2",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+        9.0
+      )
+      .fromTo(
+        "#ag-gate-3",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+        10.5
+      )
+      .fromTo(
+        "#ag-gate-4",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+        12.0
+      );
+    window.__timelines["agents"] = tl;
+  </script>
+</template>

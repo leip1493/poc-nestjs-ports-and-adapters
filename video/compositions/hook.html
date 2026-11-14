@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 108px 192px;
+      gap: 72px;
+      font-family: "Inter", sans-serif;
+    }
+    .hook-left {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .hook-kicker {
+      display: inline-block;
+      align-self: flex-start;
+      background: #be123c;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .hook-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .hook-sub {
+      font-size: 32px;
+      line-height: 1.45;
+      color: #374151;
+      max-width: 680px;
+    }
+    .hook-right {
+      flex: 0.95;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 36px;
+      border: 2px solid #374151;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.55;
+      position: relative;
+    }
+    .hook-code-header {
+      color: #9ca3af;
+      font-size: 28px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #374151;
+    }
+    .hook-line-bad {
+      color: #fca5a5;
+    }
+    .hook-line-dim {
+      color: #d1d5db;
+    }
+    .hook-error-bar {
+      margin-top: 24px;
+      background: #be123c;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-left" class="hook-left clip" data-start="0" data-duration="15">
+      <div id="hook-kicker" class="hook-kicker">EL PROBLEMA</div>
+      <h1 id="hook-title" class="hook-title">¿Escalar con agentes de IA sin romper el sistema?</h1>
+      <p id="hook-sub" class="hook-sub">
+        Cuando HTTP, lógica de negocio y SQL viven mezclados, cualquier cambio rompe todo.
+      </p>
+    </div>
+    <div id="hook-right" class="hook-right clip" data-start="0" data-duration="15">
+      <div class="hook-code-header">service.ts — código acoplado</div>
+      <div id="hook-code-1" class="hook-line-dim">@Post() create(@Body() dto) {</div>
+      <div id="hook-code-2" class="hook-line-bad">&nbsp;&nbsp;if (!dto.email.includes('@')) throw ...;</div>
+      <div id="hook-code-3" class="hook-line-bad">&nbsp;&nbsp;await sqlite.query('INSERT INTO users...')</div>
+      <div id="hook-code-4" class="hook-line-dim">}</div>
+      <div id="hook-error-bar" class="hook-error-bar">
+        ✗ Sin fronteras · Imposible testear sin DB
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#hook-kicker",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#hook-title",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        0.12
+      )
+      .fromTo(
+        "#hook-sub",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        4.2
+      )
+      .fromTo(
+        "#hook-right",
+        { opacity: 0, x: 40 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+        5.0
+      )
+      .fromTo(
+        "#hook-error-bar",
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" },
+        9.5
+      );
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

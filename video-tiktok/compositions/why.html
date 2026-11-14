@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 230px 135px 600px 80px;
+      gap: 36px;
+      font-family: "Inter", sans-serif;
+    }
+    .tk-why-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #be123c;
+    }
+    .tk-why-head {
+      font-family: "Outfit", sans-serif;
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .tk-why-end {
+      margin-top: 20px;
+      background: #111827;
+      color: #ffffff;
+      padding: 24px 30px;
+      border-radius: 12px;
+      border-left: 8px solid #be123c;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+  </style>
+  <div id="root" data-composition-id="why" data-width="1080" data-height="1920">
+    <div id="tk-why-kicker" class="tk-why-kicker clip" data-start="0" data-duration="6.5">
+      POR QUÉ IMPORTA
+    </div>
+    <h2 id="tk-why-head" class="tk-why-head clip" data-start="0" data-duration="6.5">
+      Dominio protegido. Tests al instante. Listo para humanos y agentes.
+    </h2>
+    <div id="tk-why-end" class="tk-why-end clip" data-start="0" data-duration="6.5" data-var-text="projectName">
+      poc-nestjs-ports-and-adapters
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tk-why-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0)
+      .fromTo("#tk-why-head", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2)
+      .fromTo("#tk-why-end", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.2);
+    window.__timelines["why"] = tl;
+  </script>
+</template>

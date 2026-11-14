@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 210px 135px 600px 80px;
+      gap: 36px;
+      font-family: "Inter", sans-serif;
+    }
+    .tk-kicker {
+      align-self: flex-start;
+      background: #be123c;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 8px;
+    }
+    .tk-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .tk-sub {
+      font-size: 38px;
+      line-height: 1.38;
+      color: #374151;
+    }
+    .tk-code {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 16px;
+      padding: 32px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.55;
+      border: 2px solid #374151;
+      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.14);
+    }
+    .tk-code-bad {
+      color: #fca5a5;
+    }
+    .tk-error {
+      margin-top: 20px;
+      background: #be123c;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="tk-hook-top" class="clip" data-start="0" data-duration="10.2" style="display:flex;flex-direction:column;gap:28px;">
+      <div id="tk-hook-kicker" class="tk-kicker">EL PROBLEMA</div>
+      <h1 id="tk-hook-title" class="tk-title">¿Escalar con agentes de IA sin romper nada?</h1>
+      <p id="tk-hook-sub" class="tk-sub">
+        Cuando HTTP, negocio y SQL viven mezclados, cualquier cambio lo daña todo.
+      </p>
+    </div>
+    <div id="tk-hook-code" class="tk-code clip" data-start="0" data-duration="10.2">
+      <div>@Post() create(@Body() dto) {</div>
+      <div class="tk-code-bad">&nbsp;&nbsp;if (!dto.email) throw ...;</div>
+      <div class="tk-code-bad">&nbsp;&nbsp;await sqlite.query('INSERT...');</div>
+      <div>}</div>
+      <div id="tk-hook-err" class="tk-error">✗ Imposible testear sin DB</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tk-hook-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0)
+      .fromTo("#tk-hook-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.12)
+      .fromTo("#tk-hook-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.6)
+      .fromTo("#tk-hook-code", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.4)
+      .fromTo("#tk-hook-err", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 6.4);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

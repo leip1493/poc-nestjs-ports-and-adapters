@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 90px 160px;
+      gap: 44px;
+      font-family: "Inter", sans-serif;
+    }
+    .tdd-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .tdd-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .tdd-mirror {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #374151;
+      background: #e5e7eb;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .tdd-body {
+      display: flex;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .tdd-steps {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .tdd-step {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 22px 28px;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.05);
+    }
+    .tdd-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 6px;
+      min-width: 215px;
+      white-space: nowrap;
+      text-align: center;
+      color: #ffffff;
+    }
+    .badge-todo { background: #374151; }
+    .badge-red { background: #be123c; }
+    .badge-green { background: #047857; }
+    .badge-refactor { background: #1d4ed8; }
+    .tdd-step-text {
+      font-size: 27px;
+      color: #1f2937;
+      line-height: 1.35;
+    }
+    .tdd-step-text strong {
+      color: #111827;
+    }
+    .tdd-code-panel {
+      flex: 1.05;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 36px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.14);
+    }
+    .code-file {
+      color: #9ca3af;
+      font-size: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #374151;
+      margin-bottom: 18px;
+    }
+    .code-kw { color: #93c5fd; }
+    .code-fn { color: #fde68a; }
+    .code-cm { color: #9ca3af; }
+    .mother-callout {
+      margin-top: 24px;
+      background: #1f2937;
+      border-left: 6px solid #047857;
+      padding: 18px 22px;
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      color: #f3f4f6;
+      line-height: 1.4;
+    }
+    .mother-callout strong {
+      color: #6ee7b7;
+    }
+  </style>
+  <div id="root" data-composition-id="tdd-mother" data-width="1920" data-height="1080">
+    <div id="tdd-header" class="tdd-header clip" data-start="0" data-duration="17.5">
+      <h2 id="tdd-title" class="tdd-title">TDD + Object Mother</h2>
+      <div id="tdd-mirror" class="tdd-mirror">test/ espeja src/</div>
+    </div>
+
+    <div id="tdd-body" class="tdd-body clip" data-start="0" data-duration="17.5">
+      <div class="tdd-steps">
+        <div id="tdd-step-1" class="tdd-step">
+          <span class="tdd-badge badge-todo">1. SPEC</span>
+          <span class="tdd-step-text"><strong>it.todo()</strong> define comportamiento y bordes antes de tocar src/.</span>
+        </div>
+        <div id="tdd-step-2" class="tdd-step">
+          <span class="tdd-badge badge-red">2. RED</span>
+          <span class="tdd-step-text">Tests reales con puertos mockeados: fallan por la razón esperada.</span>
+        </div>
+        <div id="tdd-step-3" class="tdd-step">
+          <span class="tdd-badge badge-green">3. GREEN</span>
+          <span class="tdd-step-text">Código mínimo en dominio y caso de uso hasta pasar en verde.</span>
+        </div>
+        <div id="tdd-step-4" class="tdd-step">
+          <span class="tdd-badge badge-refactor">4. REFACTOR</span>
+          <span class="tdd-step-text">Limpia con la suite en verde, sin tocar base de datos.</span>
+        </div>
+      </div>
+
+      <div id="tdd-code-panel" class="tdd-code-panel">
+        <div>
+          <div class="code-file">test/user/application/UserCreator.spec.ts</div>
+          <div><span class="code-kw">const</span> user = <span class="code-fn">UserMother.create</span>();</div>
+          <div><span class="code-kw">await</span> creator.<span class="code-fn">execute</span>(user);</div>
+          <div>&nbsp;</div>
+          <div><span class="code-fn">expect</span>(repository.save)</div>
+          <div>&nbsp;&nbsp;.<span class="code-fn">toHaveBeenCalledWith</span>(user);</div>
+          <div class="code-cm">// 0 SQL · 0 NestJS DI · Ejecución en ms</div>
+        </div>
+        <div id="tdd-mother-callout" class="mother-callout">
+          <strong>Object Mother:</strong> genera datos de dominio válidos y reutilizables sin ruido en cada test.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#tdd-header",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#tdd-step-1",
+        { opacity: 0, x: -28 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        2.2
+      )
+      .fromTo(
+        "#tdd-step-2",
+        { opacity: 0, x: -28 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        5.2
+      )
+      .fromTo(
+        "#tdd-step-3",
+        { opacity: 0, x: -28 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        8.0
+      )
+      .fromTo(
+        "#tdd-step-4",
+        { opacity: 0, x: -28 },
+        { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" },
+        10.5
+      )
+      .fromTo(
+        "#tdd-code-panel",
+        { opacity: 0, x: 32 },
+        { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+        1.2
+      )
+      .fromTo(
+        "#tdd-mother-callout",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        12.2
+      );
+    window.__timelines["tdd-mother"] = tl;
+  </script>
+</template>

@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 200px 135px 600px 80px;
+      gap: 32px;
+      font-family: "Inter", sans-serif;
+    }
+    .tk-hex-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #111827;
+    }
+    .tk-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .tk-layer {
+      border-radius: 16px;
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
+    }
+    .layer-domain {
+      background: #fff1f2;
+      border: 4px solid #be123c;
+    }
+    .layer-app {
+      background: #eef2ff;
+      border: 3px solid #4f46e5;
+    }
+    .layer-infra {
+      background: #ffffff;
+      border: 3px solid #9ca3af;
+    }
+    .tk-layer-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .tk-layer-desc {
+      font-size: 29px;
+      color: #374151;
+    }
+    .tk-port {
+      background: #111827;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      padding: 22px 28px;
+      border-radius: 12px;
+      border-left: 8px solid #be123c;
+    }
+  </style>
+  <div id="root" data-composition-id="hexagon" data-width="1080" data-height="1920">
+    <h2 id="tk-hex-title" class="tk-hex-title clip" data-start="0" data-duration="10.8">
+      Arquitectura Hexagonal
+    </h2>
+    <div id="tk-hex-layers" class="tk-layers clip" data-start="0" data-duration="10.8">
+      <div id="tk-layer-domain" class="tk-layer layer-domain">
+        <span class="tk-layer-name" style="color:#9f1239;">1. DOMAIN (Centro puro)</span>
+        <span class="tk-layer-desc">User · Value Objects · 0 imports de NestJS</span>
+      </div>
+      <div id="tk-layer-app" class="tk-layer layer-app">
+        <span class="tk-layer-name" style="color:#3730a3;">2. APPLICATION</span>
+        <span class="tk-layer-desc">UserCreator · Casos de uso</span>
+      </div>
+      <div id="tk-layer-infra" class="tk-layer layer-infra">
+        <span class="tk-layer-name" style="color:#374151;">3. INFRASTRUCTURE</span>
+        <span class="tk-layer-desc">UserController · TypeOrmUserRepository</span>
+      </div>
+    </div>
+    <div id="tk-hex-port" class="tk-port clip" data-start="0" data-duration="10.8">
+      Puerto: abstract UserRepository
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tk-hex-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0)
+      .fromTo("#tk-layer-domain", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.6)
+      .fromTo("#tk-layer-app", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 3.4)
+      .fromTo("#tk-layer-infra", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 5.2)
+      .fromTo("#tk-hex-port", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.0);
+    window.__timelines["hexagon"] = tl;
+  </script>
+</template>
