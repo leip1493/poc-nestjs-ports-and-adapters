@@ -1,0 +1,17 @@
+{
+  "command": "module product",
+  "files": {
+    "src/product/domain/Product.ts": "c5505d4754216e8df9114ed467d63297f40b20eecca1e6029886f3bb0085fffb",
+    "src/product/domain/ProductId.ts": "ee569739501a4914407f56628b3df0e6a80ba98624c1bc98c49b4d958d25ba41",
+    "src/product/domain/ProductNotFound.ts": "2f9f7f31238a62f111e7eba8af37080121b60a33cde1f13686f6c8579711f5e3",
+    "src/product/domain/ProductRepository.ts": "c063da3c9b50a85f0cb8a6be0ac203b780fa9029f64b9e56f6142cbe23e2112d",
+    "src/product/infrastructure/persistence/TypeOrmProductRepository.ts": "012f92c80590f550d71e76a76c76cd596374f8fc05d48f29a4a1136df22e32bb",
+    "src/product/infrastructure/persistence/typeorm/TypeOrmProduct.ts": "68a5cb644d173e773c8068a73bec40476ed1a8342477dc17a435eced9974368e",
+    "src/product/infrastructure/product.controller.ts": "fc15d2d4df95ab27fc33b03337ec1c40648c4377fb5c49ea1fa74b5f673bb49f",
+    "src/product/infrastructure/product.module.ts": "e1cb95693084430d9c5faaece6da31f479eb182f977ca6347a60b4f42b7e926c",
+    "test/product/domain/Product.spec.ts": "b5037eccc710e526a19d2f749a6cf6abf65067c2071b554f6df9b01bd969e68a",
+    "test/product/domain/ProductIdMother.ts": "c1b0a2b1124263e9af421aa290df008bd400942e4e9d8336bf617027376a1b66",
+    "test/product/domain/ProductMother.ts": "fc2ea479638a5f8efadfb33c3cacb5bca39b3d272a28ebb546bf0b5eb99d6ea9",
+    "test/product/infrastructure/persistence/TypeOrmProductRepository.spec.ts": "0f7a713d1267800eebeb07664457ebb4f4d8e71c8882b6b5cc0e83e925e8c0d1"
+  }
+}

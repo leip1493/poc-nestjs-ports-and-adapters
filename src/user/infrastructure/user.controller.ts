@@ -29,7 +29,8 @@ export class UserController {
   @ApiBadRequestResponse({ description: 'Invalid name or email.' })
   create(@Body() createUserDto: CreateUserDto) {
     return this.userCreator.execute({
-      ...createUserDto,
+      name: createUserDto.name,
+      email: createUserDto.email,
       id: UserId.random().value,
     });
   }

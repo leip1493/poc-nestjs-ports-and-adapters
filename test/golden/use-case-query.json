@@ -1,0 +1,8 @@
+{
+  "command": "module product && use-case product find-product --query",
+  "files": {
+    "src/product/application/__use_case__/__UseCase__.ts": "98f0ee747a4f8060ef30036bb6d89fdf7681b1dee77401c3d409ad647ba50df5",
+    "src/product/application/__use_case__/__UseCase__Request.ts": "2d1986946885dba1718b4b28474829b410983fccb4955cbb58d7fc8d885a198f",
+    "test/product/application/__use_case__/__UseCase__.spec.ts": "1d6522caafff15ae065c06f20240ef629611add3fb7073f3ab8f002fea96df35"
+  }
+}

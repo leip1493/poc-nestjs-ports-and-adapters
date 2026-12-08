@@ -7,6 +7,7 @@
   "env": {
     "node": true
   },
+  "ignorePatterns": ["tools/gen/templates/**"],
   "overrides": [
     {
       "files": ["src/**"],
@@ -24,7 +25,103 @@
                   "jest-mock-extended",
                   "supertest"
                 ],
-                "message": "Production code (src/) must not depend on test code or test libraries."
+                "message": "TEST-001: production code (src/) must not depend on test code or test libraries."
+              },
+              {
+                "group": ["../*", "../**"],
+                "message": "CNV-001: use the @/ alias instead of parent relative imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/**/application/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@test/**",
+                  "@nestjs/testing",
+                  "@faker-js/faker",
+                  "@faker-js/faker/*",
+                  "jest-mock-extended",
+                  "supertest"
+                ],
+                "message": "TEST-001: production code (src/) must not depend on test code or test libraries."
+              },
+              {
+                "group": [
+                  "@nestjs/core",
+                  "@nestjs/swagger",
+                  "@nestjs/platform-express",
+                  "@nestjs/testing",
+                  "@nestjs/typeorm",
+                  "typeorm",
+                  "better-sqlite3"
+                ],
+                "message": "ARCH-002: application depends on domain only. The only framework import allowed is @nestjs/common."
+              },
+              {
+                "group": [
+                  "@/shared/infrastructure/**",
+                  "@/shared/infrastructure",
+                  "@/*/infrastructure/**",
+                  "@/*/infrastructure",
+                  "**/infrastructure/**",
+                  "**/infrastructure"
+                ],
+                "message": "ARCH-002: application cannot import infrastructure. Inject a port instead."
+              },
+              {
+                "group": ["../*", "../**"],
+                "message": "CNV-001: use the @/ alias instead of parent relative imports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/**/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@test/**",
+                  "@nestjs/testing",
+                  "@faker-js/faker",
+                  "@faker-js/faker/*",
+                  "jest-mock-extended",
+                  "supertest"
+                ],
+                "message": "TEST-001: production code (src/) must not depend on test code or test libraries."
+              },
+              {
+                "group": ["@nestjs/*", "typeorm", "@nestjs/typeorm", "better-sqlite3"],
+                "message": "ARCH-001: domain is isolated. It cannot depend on frameworks or infrastructure."
+              },
+              {
+                "group": [
+                  "@/shared/infrastructure/**",
+                  "@/shared/infrastructure",
+                  "@/*/infrastructure/**",
+                  "@/*/infrastructure",
+                  "**/infrastructure/**",
+                  "**/infrastructure"
+                ],
+                "message": "ARCH-001: domain cannot import infrastructure. Declare a port instead."
+              },
+              {
+                "group": ["../*", "../**"],
+                "message": "CNV-001: use the @/ alias instead of parent relative imports."
               }
             ]
           }

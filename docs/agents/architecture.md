@@ -35,6 +35,21 @@ test/                            # mirror of src/: same folders, same names
 - **application**: depends only on domain (entities and ports). The only framework import allowed is `@Injectable()` from `@nestjs/common`.
 - **infrastructure**: everything framework-specific (Nest modules, controllers, DTOs, TypeORM entities and repositories).
 
+### Enforcement
+
+The rule is not a convention: `npm run arch:check` fails on any violation.
+
+| ID | Check |
+|---|---|
+| ARCH-001 | `domain` imports only its own files and the shared domain kernel |
+| ARCH-002 | `application` imports only domain, its own files and `@nestjs/common` |
+| ARCH-003 | `src/shared` never imports a feature module |
+| ARCH-004 | modules never import another module's `domain`, `application` or `infrastructure` |
+| ARCH-005 | the source graph has no cycles |
+| ARCH-006 | `src/` has no test or dev dependencies |
+
+`oxlint` duplicates the import checks for fast feedback and also bans parent relative imports (CNV-001). `dependency-cruiser` resolves the real graph, including relative paths and aliases. The full registry lives in [rules.md](../rules.md).
+
 ## Patterns used
 
 - **Value objects** (`UserId`, `UserName`, `UserEmail`) validate in their constructor and throw `InvalidArgument` (`@/shared/domain/exceptions/InvalidArgument`) when the value is invalid. IDs extend `Uuid`, which wraps `crypto.randomUUID()`.
@@ -49,12 +64,13 @@ test/                            # mirror of src/: same folders, same names
 
 ## Adding a new module (example: `product`)
 
-Follow the [TDD workflow](tdd.md). Each step starts with its test:
+Start with the generator, then follow the [TDD workflow](tdd.md):
 
-1. **Behaviour.** In `test/product/application/<use-case>/<UseCase>.spec.ts`, list the behaviour and edge cases as `it.todo`.
-2. **Domain, test first.** Write the Object Mothers in `test/product/domain/`, then the value object and entity tests. Then implement `src/product/domain/`: `Product.ts`, value objects, and `ProductRepository.ts` (an abstract class).
-3. **Use case, test first.** Make the use case spec red, then implement `src/product/application/<use-case>/`: the use case and its request interface.
-4. **Infrastructure.** Add `src/product/infrastructure/`: `product.module.ts`, controller, DTOs, `persistence/TypeOrmProductRepository.ts` and `persistence/typeorm/TypeOrmProduct.ts`. Test the adapter against the real in-memory DB (`test/product/infrastructure/persistence/`) and the HTTP flow in `test/product/product.e2e-spec.ts`, both written first as well.
-5. **Register the module.** Add `TypeOrmModule.forFeature([TypeOrmProduct])` in the module, and `ProductModule` in `AppModule.imports`.
+1. **Scaffold.** `npm run gen -- module product` creates the domain entity, its ID, the port, the TypeORM adapter, the Nest module, an empty controller and their mirrored tests. Use the `new-module` skill. The output is covered by the golden test (`npm run gen:update-golden` after intentional template changes).
+2. **Register.** Add `ProductModule` to `AppModule.imports` (the generator prints the line).
+3. **Behaviour.** In `test/product/application/<use-case>/<UseCase>.spec.ts`, list the behaviour and edge cases as `it.todo`.
+4. **Domain, test first.** Write the Object Mothers in `test/product/domain/`, then the value object and entity tests. Extend `src/product/domain/`: `Product.ts`, value objects, and `ProductRepository.ts`.
+5. **Use case, test first.** Make the use case spec red, then implement `src/product/application/<use-case>/`: the use case and its request interface.
+6. **Infrastructure.** Extend `src/product/infrastructure/` with DTOs and endpoints. Test the adapter against the real in-memory DB (`test/product/infrastructure/persistence/`) and the HTTP flow in `test/product/product.e2e-spec.ts`, both written first as well.
 
 No config changes are needed: the path aliases already cover new modules.

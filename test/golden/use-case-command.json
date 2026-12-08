@@ -1,0 +1,8 @@
+{
+  "command": "module product && use-case product create-product",
+  "files": {
+    "src/product/application/__use_case__/__UseCase__.ts": "3ec8bd8fb0d99980ac84296d948f970b2c90f13ff937770b21de478274ef6afb",
+    "src/product/application/__use_case__/__UseCase__Request.ts": "e723e8fb498cd024fd237f6ea8797277a81c2f6d91720ee0553b0f81fd2419ab",
+    "test/product/application/__use_case__/__UseCase__.spec.ts": "2c48a4dc3524ef5409077a483d7c0f0a75739d5cbc56accb5d14332c45ae12af"
+  }
+}

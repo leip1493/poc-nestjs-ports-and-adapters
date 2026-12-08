@@ -11,7 +11,7 @@ Read this before writing or reviewing code.
 
 - Use an alias for anything outside the current folder: `import { User } from '@/user/domain/User';`.
 - Same-folder imports stay relative: `import { UserCreatorRequest } from './UserCreatorRequest';`.
-- Don't use `../`, and don't add per-module aliases.
+- Don't use `../`, and don't add per-module aliases. oxlint fails on parent relative imports (CNV-001).
 - The aliases are defined in `tsconfig.json` (`paths`) and mirrored in `jest.config.js` and `test/jest-e2e.json`. `nest build` rewrites them to relative paths in `dist/`.
 
 ## Naming
